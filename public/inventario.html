@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Tienda - Inventario</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1>🛍️ Sistema de Tienda</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 2rem;">
+        <ul class="nav-links">
+          <li><a href="index.html">Productos</a></li>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="inventario.html" class="active">Inventario</a></li>
+        </ul>
+        <div class="theme-toggle">
+          <span class="theme-toggle-label">🌙</span>
+          <button class="theme-toggle-switch" id="themeToggle" aria-label="Cambiar tema"></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Gestión de Inventario</h2>
+      <p>Control de existencias de tus productos</p>
+    </section>
+
+    <!-- Tabla de Inventario -->
+    <section class="table-section">
+      <h3>Stock de Productos</h3>
+      <div id="inventarioContenedor" class="table-responsive">
+        <table id="tablaInventario" class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Producto</th>
+              <th>Precio</th>
+              <th>Cantidad Disponible</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyInventario">
+            <!-- Se llenará con JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sección para actualizar cantidad -->
+    <section class="form-section">
+      <h3>Actualizar Cantidad</h3>
+      <form id="formInventario">
+        <div class="form-group">
+          <label for="productoSelect">Seleccionar Producto</label>
+          <select id="productoSelect" required>
+            <option value="">Elige un producto</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cantidadInventario">Cantidad</label>
+            <input type="number" id="cantidadInventario" placeholder="0" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="operacion">Operación</label>
+            <select id="operacion" required>
+              <option value="sumar">Sumar</option>
+              <option value="restar">Restar</option>
+              <option value="establecer">Establecer</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Actualizar Inventario</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Modal para confirmar -->
+  <div id="modalConfirmar" class="modal">
+    <div class="modal-content">
+      <h3>Confirmar Operación</h3>
+      <p id="mensajeConfirmar"></p>
+      <div class="modal-buttons">
+        <button id="btnConfirmar" class="btn btn-danger">Confirmar</button>
+        <button id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alertas -->
+  <div id="alerta" class="alerta"></div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/inventario.js"></script>
+</body>
+</html>

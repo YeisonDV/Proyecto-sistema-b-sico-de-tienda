@@ -1,0 +1,27 @@
+{
+  "name": "sistema-tienda",
+  "version": "1.0.0",
+  "description": "Sistema básico de tienda con gestión de productos, clientes e inventario",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "keywords": [
+    "tienda",
+    "productos",
+    "clientes",
+    "inventario"
+  ],
+  "author": "SENA",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "mysql2": "^3.17.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
